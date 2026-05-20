@@ -1,0 +1,275 @@
+/* ── Reset & Base ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #f2f4f7;
+  color: #222;
+  min-height: 100vh;
+}
+
+/* ── Fortify Health Header ────────────────────────────────── */
+.fh-header {
+  background: #c62828;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+}
+
+.fh-logo {
+  height: 40px;
+  width: auto;
+  display: block;
+  filter: brightness(0) invert(1);
+  opacity: 0.95;
+}
+
+.fh-brand {
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.03em;
+}
+
+.fh-tagline {
+  font-size: 11px;
+  color: rgba(255,255,255,0.75);
+  margin-top: 2px;
+  letter-spacing: 0.04em;
+}
+
+/* ── Container ───────────────────────────────────────────── */
+.container {
+  max-width: 480px;
+  margin: 24px auto 40px;
+  padding: 0 16px;
+}
+
+h1 {
+  text-align: center;
+  color: #c62828;
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 18px;
+  letter-spacing: 0.01em;
+}
+
+/* ── Section Cards ───────────────────────────────────────── */
+.section-card {
+  background: #fff;
+  border: 1px solid #e3e6ea;
+  border-radius: 8px;
+  padding: 16px 16px 12px;
+  margin-bottom: 12px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.section-title {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #c62828;
+  margin-bottom: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #f0e0e0;
+}
+
+/* ── Labels & Inputs ─────────────────────────────────────── */
+label {
+  display: block;
+  font-size: 12.5px;
+  color: #555;
+  font-weight: 500;
+  margin-top: 12px;
+}
+
+label:first-of-type { margin-top: 0; }
+
+input {
+  width: 100%;
+  padding: 9px 11px;
+  margin-top: 5px;
+  border: 1px solid #d5d8de;
+  border-radius: 5px;
+  font-size: 14px;
+  background: #fafafa;
+  color: #111;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+input:focus {
+  outline: none;
+  border-color: #c62828;
+  background: #fff;
+  box-shadow: 0 0 0 2.5px rgba(198,40,40,0.12);
+}
+
+input:disabled {
+  background: #f0f0f0;
+  color: #888;
+  cursor: not-allowed;
+  border-color: #e0e0e0;
+}
+
+/* ── Ratio Row ───────────────────────────────────────────── */
+.ratio-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.ratio-field { flex: 1; }
+.ratio-field label { margin-top: 0; }
+
+.ratio-sep {
+  font-size: 22px;
+  font-weight: 700;
+  color: #bbb;
+  padding-bottom: 9px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+/* ── Live hint ───────────────────────────────────────────── */
+.calc-hint {
+  display: none;
+  margin-top: 10px;
+  background: #fff8e1;
+  border: 1px solid #ffe082;
+  border-radius: 5px;
+  padding: 7px 10px;
+  font-size: 12px;
+  color: #7a5800;
+  font-weight: 500;
+}
+
+/* ── Calculate Button ────────────────────────────────────── */
+button {
+  margin-top: 14px;
+  width: 100%;
+  padding: 12px;
+  background: #c62828;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+  box-shadow: 0 2px 6px rgba(198,40,40,0.25);
+}
+
+button:hover  { background: #a82020; }
+button:active { transform: scale(0.99); }
+
+/* ── Results Box ─────────────────────────────────────────── */
+.results {
+  margin-top: 16px;
+  background: #fff;
+  border: 1px solid #e3e6ea;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+}
+
+.results-title {
+  background: #c62828;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 8px 14px;
+}
+
+/* 2×2 metric grid */
+.results-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid #eee;
+}
+
+.result-metric {
+  padding: 14px 14px 12px;
+  border-right: 1px solid #eee;
+  border-bottom: 1px solid #eee;
+}
+
+.result-metric:nth-child(2n) { border-right: none; }
+.result-metric:nth-child(3),
+.result-metric:nth-child(4)  { border-bottom: none; }
+
+.result-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #888;
+  margin-bottom: 6px;
+}
+
+.result-value {
+  font-size: 22px;
+  font-weight: 700;
+  color: #1a1a1a;
+  line-height: 1;
+}
+
+.result-unit {
+  font-size: 12px;
+  font-weight: 400;
+  color: #888;
+  margin-left: 2px;
+}
+
+.val-negative { color: #c62828; }
+.val-positive { color: #2e7d32; }
+.val-ok       { color: #1a1a1a; }
+
+/* Breakdown table */
+.result-breakdown {
+  padding: 10px 14px;
+  border-bottom: 1px solid #eee;
+}
+
+.breakdown-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 0;
+  border-bottom: 0.5px solid #f3f3f3;
+  font-size: 12.5px;
+}
+
+.breakdown-row:last-child { border-bottom: none; }
+
+.breakdown-label { color: #666; }
+.breakdown-value { font-weight: 600; color: #333; font-size: 12.5px; }
+
+/* Calibration label + status */
+.calib-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #888;
+  padding: 10px 14px 4px;
+}
+
+.status {
+  margin: 0 14px 14px;
+  padding: 11px 14px;
+  font-weight: 700;
+  font-size: 14px;
+  text-align: center;
+  border-radius: 6px;
+  letter-spacing: 0.01em;
+}
+
+.green  { background: #e8f5e9; color: #1b5e20; border: 1px solid #a5d6a7; }
+.yellow { background: #fff8e1; color: #e65100; border: 1px solid #ffe082; }
+.red    { background: #ffebee; color: #b71c1c; border: 1px solid #ef9a9a; }

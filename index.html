@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Premix Deviation Calculator | Fortify Health</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <div class="fh-header">
+    <img src="logo.png" class="fh-logo" alt="Fortify Health Logo">
+    <div class="fh-header-text">
+      <div class="fh-brand">Fortify Health</div>
+      <div class="fh-tagline">Premix Quality Monitoring Tool</div>
+    </div>
+  </div>
+
+  <div class="container">
+    <h1>Premix Deviation Calculator</h1>
+
+    <!-- Section 1: Process Parameters -->
+    <div class="section-card">
+      <div class="section-title">Process Parameters</div>
+
+      <label>Atta / Flour Flow Rate (kg/hr)</label>
+      <input type="number" id="attaFlow" placeholder="e.g. 2000" step="1" min="0">
+
+      <label>Standard Premix Addition Rate (g/MT) — Fixed</label>
+      <input type="text" value="200 g/MT (Fixed)" disabled>
+    </div>
+
+    <!-- Section 2: Premix : Dilutor Ratio -->
+    <div class="section-card">
+      <div class="section-title">Premix : Dilutor Ratio</div>
+      <div class="ratio-row">
+        <div class="ratio-field">
+          <label>Premix Parts</label>
+          <input type="number" id="ratioP" placeholder="e.g. 3" step="0.01" min="0.01" value="3">
+        </div>
+        <div class="ratio-sep">:</div>
+        <div class="ratio-field">
+          <label>Dilutor Parts</label>
+          <input type="number" id="ratioD" placeholder="e.g. 7" step="0.01" min="0.01" value="7">
+        </div>
+      </div>
+      <div class="calc-hint" id="expectedHint"></div>
+    </div>
+
+    <!-- Section 3: Output Readings -->
+    <div class="section-card">
+      <div class="section-title">Output Readings</div>
+
+      <label>Expected Output as per Calibration Chart (g/min)</label>
+      <input type="number" id="calOutput" placeholder="e.g. 22.22" step="0.01" min="0">
+
+      <label>Actual Output Observed (g/min)</label>
+      <input type="number" id="actOutput" placeholder="e.g. 19.00" step="0.01" min="0">
+    </div>
+
+    <button onclick="calculate()">Calculate Deviation</button>
+
+    <!-- Results -->
+    <div class="results" id="resultsBox" style="display:none;">
+
+      <div class="results-title">Calculation Results</div>
+
+      <div class="results-grid">
+        <div class="result-metric">
+          <div class="result-label">Expected Pure Premix</div>
+          <div class="result-value"><span id="expPurePremix">—</span> <span class="result-unit">g/min</span></div>
+        </div>
+        <div class="result-metric">
+          <div class="result-label">Actual Pure Premix</div>
+          <div class="result-value"><span id="actPurePremix">—</span> <span class="result-unit">g/min</span></div>
+        </div>
+        <div class="result-metric">
+          <div class="result-label">Output Deviation</div>
+          <div class="result-value"><span id="deviation">—</span> <span class="result-unit">%</span></div>
+        </div>
+        <div class="result-metric">
+          <div class="result-label">Iron Level in Atta</div>
+          <div class="result-value"><span id="iron">—</span> <span class="result-unit">mg/kg</span></div>
+        </div>
+      </div>
+
+      <div class="result-breakdown">
+        <div class="breakdown-row">
+          <span class="breakdown-label">Dilution Factor</span>
+          <span class="breakdown-value" id="dilutionFactor">—</span>
+        </div>
+        <div class="breakdown-row">
+          <span class="breakdown-label">Premix : Dilutor</span>
+          <span class="breakdown-value" id="ratioDisplay">—</span>
+        </div>
+        <div class="breakdown-row">
+          <span class="breakdown-label">Atta Flow Rate</span>
+          <span class="breakdown-value" id="attaFlowDisplay">—</span>
+        </div>
+        <div class="breakdown-row">
+          <span class="breakdown-label">Standard Addition Rate</span>
+          <span class="breakdown-value">200 g/MT</span>
+        </div>
+      </div>
+
+      <p class="calib-label">Calibration Requirement</p>
+      <div id="status" class="status"></div>
+    </div>
+
+  </div>
+
+<script src="script.js"></script>
+</body>
+</html>
